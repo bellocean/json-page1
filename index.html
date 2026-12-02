@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade JSON</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#inicial">Logo</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicial">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#json" role="button" data-bs-toggle="dropdown">JSON</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#jsonparse">JSON Parse</a></li>
+                            <li><a class="dropdown-item" href="#jsonstringify">JSON Stringify</a></li>
+                            <li><a class="dropdown-item" href="#jsonsyntax">JSON Syntax</a></li>
+                            <li><a class="dropdown-item" href="#jsonvalue">JSON Value</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- ===== HOME ===== -->
+        <section id="inicial" class="card-section hero">
+            <h1>Atividade JSON</h1>
+            <p>Feito por: Isabella Gonzalez, 1DS2.</p>
+        </section>
+
+        <!-- ===== JSON ===== -->
+        <section id="json" class="card-section">
+            <h1 class="section-title">JSON</h1>
+            <p class="text-secondary mb-4">
+                JSON (<em>JavaScript Object Notation</em>) é um formato leve de texto para armazenar e trocar dados,
+                muito usado na comunicação entre front-end e back-end (APIs). É fácil de ler para humanos
+                e fácil de interpretar por máquinas, e é independente de linguagem.
+            </p>
+
+            <div class="row g-4">
+                <!-- JSON.parse -->
+                <div class="col-lg-6" id="jsonparse">
+                    <div class="json-card">
+                        <span class="badge-tag">texto → objeto</span>
+                        <h3><code>JSON.parse()</code></h3>
+                        <p>
+                            Converte uma <strong>string JSON</strong> em um <strong>objeto JavaScript</strong>.
+                            Se a string não for um JSON válido, lança um <code>SyntaxError</code>, por isso é boa
+                            prática usar <code>try...catch</code>. Também aceita um segundo parâmetro, o
+                            <em>reviver</em>, para transformar valores durante a conversão.
+                        </p>
+<pre class="code-block"><code>const texto = '{"nome":"Sasuke","idade":16}';
+const obj = JSON.parse(texto);
+
+console.log(obj.nome);   // "Sasuke"
+console.log(obj.idade);  // 16
+
+// com try...catch
+try {
+  JSON.parse("{nome: 'Sasuke'}"); // inválido!
+} catch (e) {
+  console.log(e.name);   // "SyntaxError"
+}</code></pre>
+<p class="fonte">Fonte: <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse" target="_blank" rel="noopener">MDN – JSON.parse()</a></p>
+                    </div>
+                </div>
+
+                <!-- JSON.stringify -->
+                <div class="col-lg-6" id="jsonstringify">
+                    <div class="json-card">
+                        <span class="badge-tag">objeto → texto</span>
+                        <h3><code>JSON.stringify()</code></h3>
+                        <p>
+                            Converte um <strong>objeto ou valor JavaScript</strong> em uma <strong>string JSON</strong>,
+                            pronta para enviar a um servidor ou salvar (ex.: <code>localStorage</code>).
+                            O 2º parâmetro (<em>replacer</em>) filtra propriedades e o 3º define a indentação.
+                            Funções e <code>undefined</code> são ignorados, e <code>Date</code> vira texto ISO.
+                        </p>
+<pre class="code-block"><code>const pessoa = { nome: "Sasuke", clas: "Uchiha", ativo: true };
+
+JSON.stringify(pessoa);
+// '{"nome":"Sasuke","clas":"Uchiha","ativo":true}'
+
+// formatado com 2 espaços
+JSON.stringify(pessoa, null, 2);
+
+// só algumas propriedades
+JSON.stringify(pessoa, ["nome"]);
+// '{"nome":"Sasuke"}'</code></pre>
+<p class="fonte">Fonte: <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify" target="_blank" rel="noopener">MDN – JSON.stringify()</a></p>
+                    </div>
+                </div>
+
+                <!-- JSON syntax -->
+                <div class="col-lg-6" id="jsonsyntax">
+                    <div class="json-card">
+                        <span class="badge-tag">regras</span>
+                        <h3><code>JSON Syntax</code></h3>
+                        <p>A sintaxe do JSON é um subconjunto da sintaxe de objetos do JavaScript, mas mais rígida:</p>
+                        <ul>
+                            <li>Os dados ficam em pares <code>"chave": valor</code>.</li>
+                            <li>As <strong>chaves</strong> sempre entre <strong>aspas duplas</strong>.</li>
+                            <li>Os pares são separados por <strong>vírgula</strong>.</li>
+                            <li>Objetos usam <code>{ }</code> e arrays usam <code>[ ]</code>.</li>
+                            <li>Não aceita <strong>comentários</strong>, aspas simples nem vírgula sobrando no final.</li>
+                        </ul>
+<pre class="code-block"><code>{
+  <span class="k">"nome"</span>: <span class="s">"Sasuke"</span>,
+  <span class="k">"idade"</span>: <span class="n">16</span>,
+  <span class="k">"ninja"</span>: <span class="n">true</span>,
+  <span class="k">"tecnicas"</span>: [<span class="s">"Chidori"</span>, <span class="s">"Katon"</span>]
+}</code></pre>
+<p class="fonte">Fonte: <a href="https://www.json.org/json-pt.html" target="_blank" rel="noopener">JSON.org – Sintaxe</a> · <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON" target="_blank" rel="noopener">MDN – Objeto JSON</a></p>
+                    </div>
+                </div>
+
+                <!-- JSON value -->
+                <div class="col-lg-6" id="jsonvalue">
+                    <div class="json-card">
+                        <span class="badge-tag">tipos de dados</span>
+                        <h3><code>JSON Value</code></h3>
+                        <p>Um valor em JSON só pode ser de um destes tipos:</p>
+                        <div class="table-responsive">
+                            <table class="table table-json table-sm align-middle">
+                                <thead>
+                                    <tr><th>Tipo</th><th>Exemplo</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>string</td><td><code>"texto"</code></td></tr>
+                                    <tr><td>number</td><td><code>42</code>, <code>3.14</code></td></tr>
+                                    <tr><td>object</td><td><code>{"a": 1}</code></td></tr>
+                                    <tr><td>array</td><td><code>[1, 2, 3]</code></td></tr>
+                                    <tr><td>boolean</td><td><code>true</code>, <code>false</code></td></tr>
+                                    <tr><td>null</td><td><code>null</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="mt-3 mb-0">
+                            <strong>Não são válidos:</strong> funções, <code>undefined</code>, <code>Date</code>
+                            (vira string), <code>NaN</code> e <code>Infinity</code>.
+                        </p>
+                        <p class="fonte">Fonte: <a href="https://www.json.org/json-pt.html" target="_blank" rel="noopener">JSON.org – Valores</a> · <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON" target="_blank" rel="noopener">MDN – Objeto JSON</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo interativa -->
+            <div class="json-card demo mt-4">
+                <span class="badge-tag">experimente</span>
+                <h3>Teste na prática</h3>
+                <p>Edite o JSON abaixo e clique nos botões para ver <code>JSON.parse</code> e <code>JSON.stringify</code> funcionando.</p>
+
+                <textarea id="jsonInput" class="form-control" rows="6">{"nome":"Sasuke","idade":16,"ninja":true,"tecnicas":["Chidori","Katon"],"mestre":null}</textarea>
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button id="btnParse" class="btn btn-accent">JSON.parse</button>
+                    <button id="btnStringify" class="btn btn-accent">JSON.stringify (formatado)</button>
+                    <button id="btnMinify" class="btn btn-accent">JSON.stringify (compacto)</button>
+                </div>
+
+                <pre id="jsonOutput" class="code-block">O resultado aparece aqui...</pre>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <small>&copy; 2026 hipoclorito de bellocean</small>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        function mostrar(texto, erro) {
+            $('#jsonOutput').text(texto).toggleClass('erro', !!erro);
+        }
+
+        function lerJSON() {
+            // JSON.parse lança SyntaxError se o texto for inválido
+            return JSON.parse($('#jsonInput').val());
+        }
+
+        $('#btnParse').on('click', function () {
+            try {
+                const obj = lerJSON();
+                let saida = 'Objeto JavaScript criado! Propriedades:\n\n';
+                for (const chave in obj) {
+                    const v = obj[chave];
+                    const tipo = v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v;
+                    saida += chave + ' -> ' + JSON.stringify(v) + '  (' + tipo + ')\n';
+                }
+                mostrar(saida);
+            } catch (e) {
+                mostrar(e.name + ': ' + e.message, true);
+            }
+        });
+
+        $('#btnStringify').on('click', function () {
+            try {
+                mostrar(JSON.stringify(lerJSON(), null, 2));
+            } catch (e) {
+                mostrar(e.name + ': ' + e.message, true);
+            }
+        });
+
+        $('#btnMinify').on('click', function () {
+            try {
+                mostrar(JSON.stringify(lerJSON()));
+            } catch (e) {
+                mostrar(e.name + ': ' + e.message, true);
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,201 @@
+:root {
+    --bg: #000000;
+    --bg-card: #0a0f1a;
+    --bg-code: #050810;
+    --text: #e6edf7;
+    --muted: #8a9bb5;
+    --blue: #2f81f7;
+    --border: #16233a;
+    --radius: 10px;
+}
+ 
+html {
+    scroll-behavior: smooth;
+}
+ 
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    line-height: 1.65;
+}
+ 
+section {
+    scroll-margin-top: 80px; /* a navbar fixa não cobre o título */
+}
+ 
+h1, h2, h3 {
+    font-weight: 700;
+}
+ 
+.section-title {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--blue);
+    display: inline-block;
+}
+ 
+.navbar {
+    background: #000 !important;
+    border-bottom: 1px solid var(--border);
+}
+ 
+.navbar-brand {
+    color: var(--blue) !important;
+    font-weight: 700;
+}
+ 
+.nav-link {
+    color: var(--muted) !important;
+}
+ 
+.nav-link:hover {
+    color: var(--blue) !important;
+}
+ 
+.dropdown-menu {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+}
+ 
+.dropdown-item {
+    color: var(--muted);
+}
+ 
+.dropdown-item:hover {
+    background: var(--border);
+    color: #fff;
+}
+ 
+main {
+    padding-top: 6rem;
+    padding-bottom: 3rem;
+}
+ 
+.card-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+ 
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+ 
+.hero h1 {
+    color: var(--blue);
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+ 
+.hero p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+ 
+.json-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    height: 100%;
+}
+ 
+.json-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+ 
+.json-card h3 code {
+    color: var(--blue);
+    background: none;
+}
+ 
+.json-card p,
+.json-card li {
+    color: var(--muted);
+}
+ 
+.badge-tag {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+    border: 1px solid var(--blue);
+    border-radius: 999px;
+    color: var(--blue);
+}
+ 
+pre.code-block {
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0 0;
+    color: var(--text);
+    font-size: 0.85rem;
+    overflow-x: auto;
+}
+ 
+pre.code-block .k { color: #58a6ff; }  /* chaves */
+pre.code-block .s { color: #9ecbff; }  /* strings */
+pre.code-block .n { color: #79c0ff; }  /* números / booleanos / null */
+ 
+.table-json {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text);
+    --bs-table-border-color: var(--border);
+    margin-bottom: 0;
+}
+ 
+.table-json code {
+    color: var(--blue);
+}
+ 
+.demo textarea {
+    background: var(--bg-code);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9rem;
+}
+ 
+.demo textarea:focus {
+    background: var(--bg-code);
+    color: #fff;
+    border-color: var(--blue);
+    box-shadow: none;
+}
+ 
+.btn-accent {
+    background: var(--blue);
+    border: 0;
+    color: #fff;
+    border-radius: 8px;
+    padding: 0.5rem 1.1rem;
+}
+ 
+.btn-accent:hover {
+    background: #1f6feb;
+    color: #fff;
+}
+ 
+#jsonOutput.erro {
+    color: #ff7b72;
+}
+ 
+footer {
+    text-align: center;
+    padding: 1.5rem 0;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+ 
+@media (max-width: 576px) {
+    .card-section {
+        padding: 1.25rem;
+    }
+}
